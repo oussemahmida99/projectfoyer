@@ -1,0 +1,584 @@
+{
+	"info": {
+		"_postman_id": "7b8e1f2a-9c4d-4e5f-b891-2a3b4c5d6e7f",
+		"name": "Gestion Foyer API - Spring Boot",
+		"description": "Collection complète de tests pour les couches Service et Controller du projet GestionDesFoyers (ESPRIM / ESPRIT).\nComprend les endpoints CRUD et méthodes métier avancées.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Foyer",
+			"item": [
+				{
+					"name": "Ajouter un Foyer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nomFoyer\": \"Foyer El Ghazala\",\n  \"capaciteFoyer\": 500\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/foyer/add",
+							"host": ["{{baseUrl}}"],
+							"path": ["foyer", "add"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer tous les Foyers",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/foyer/all",
+							"host": ["{{baseUrl}}"],
+							"path": ["foyer", "all"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer un Foyer par ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/foyer/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["foyer", "1"]
+						}
+					}
+				},
+				{
+					"name": "Mettre à jour un Foyer",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idFoyer\": 1,\n  \"nomFoyer\": \"Foyer El Ghazala Rénové\",\n  \"capaciteFoyer\": 600\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/foyer/update",
+							"host": ["{{baseUrl}}"],
+							"path": ["foyer", "update"]
+						}
+					}
+				},
+				{
+					"name": "Ajouter Foyer et Affecter à Université",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nomFoyer\": \"Foyer Skanes\",\n  \"capaciteFoyer\": 300\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/foyer/ajouter-et-affecter/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["foyer", "ajouter-et-affecter", "1"]
+						}
+					}
+				},
+				{
+					"name": "Supprimer un Foyer",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/foyer/delete/2",
+							"host": ["{{baseUrl}}"],
+							"path": ["foyer", "delete", "2"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Universite",
+			"item": [
+				{
+					"name": "Ajouter une Université",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nomUniversite\": \"ESPRIM\",\n  \"adresse\": \"Monastir, Tunisie\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/universite/add",
+							"host": ["{{baseUrl}}"],
+							"path": ["universite", "add"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer toutes les Universités",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/universite/all",
+							"host": ["{{baseUrl}}"],
+							"path": ["universite", "all"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer une Université par ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/universite/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["universite", "1"]
+						}
+					}
+				},
+				{
+					"name": "Affecter un Foyer à une Université",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/universite/affecter-foyer/1/ESPRIM",
+							"host": ["{{baseUrl}}"],
+							"path": ["universite", "affecter-foyer", "1", "ESPRIM"]
+						}
+					}
+				},
+				{
+					"name": "Désaffecter le Foyer d'une Université",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/universite/desaffecter-foyer/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["universite", "desaffecter-foyer", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Bloc",
+			"item": [
+				{
+					"name": "Ajouter un Bloc",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nomBloc\": \"Bloc A\",\n  \"capaciteBloc\": 120\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/bloc/add",
+							"host": ["{{baseUrl}}"],
+							"path": ["bloc", "add"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer tous les Blocs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/bloc/all",
+							"host": ["{{baseUrl}}"],
+							"path": ["bloc", "all"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer un Bloc par ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/bloc/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["bloc", "1"]
+						}
+					}
+				},
+				{
+					"name": "Mettre à jour un Bloc",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idBloc\": 1,\n  \"nomBloc\": \"Bloc A Premium\",\n  \"capaciteBloc\": 150\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/bloc/update",
+							"host": ["{{baseUrl}}"],
+							"path": ["bloc", "update"]
+						}
+					}
+				},
+				{
+					"name": "Affecter Chambres à un Bloc",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  101,\n  102\n]"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/bloc/affecter-chambres/Bloc%20A",
+							"host": ["{{baseUrl}}"],
+							"path": ["bloc", "affecter-chambres", "Bloc A"]
+						}
+					}
+				},
+				{
+					"name": "Supprimer un Bloc",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/bloc/delete/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["bloc", "delete", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Chambre",
+			"item": [
+				{
+					"name": "Ajouter une Chambre",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"numeroChambre\": 101,\n  \"typeC\": \"DOUBLE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/chambre/add",
+							"host": ["{{baseUrl}}"],
+							"path": ["chambre", "add"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer toutes les Chambres",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/chambre/all",
+							"host": ["{{baseUrl}}"],
+							"path": ["chambre", "all"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer une Chambre par ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/chambre/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["chambre", "1"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer Chambres par Nom de Bloc",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/chambre/par-bloc/Bloc%20A",
+							"host": ["{{baseUrl}}"],
+							"path": ["chambre", "par-bloc", "Bloc A"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer Chambres par Type",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/chambre/par-type/DOUBLE",
+							"host": ["{{baseUrl}}"],
+							"path": ["chambre", "par-type", "DOUBLE"]
+						}
+					}
+				},
+				{
+					"name": "Mettre à jour une Chambre",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idChambre\": 1,\n  \"numeroChambre\": 101,\n  \"typeC\": \"TRIPLE\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/chambre/update",
+							"host": ["{{baseUrl}}"],
+							"path": ["chambre", "update"]
+						}
+					}
+				},
+				{
+					"name": "Supprimer une Chambre",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/chambre/delete/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["chambre", "delete", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Etudiant",
+			"item": [
+				{
+					"name": "Ajouter un Étudiant",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nomEt\": \"Hmida\",\n  \"prenomEt\": \"Oussema\",\n  \"cin\": 12345678,\n  \"ecole\": \"ESPRIM\",\n  \"dateNaissance\": \"2002-05-15\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/etudiant/add",
+							"host": ["{{baseUrl}}"],
+							"path": ["etudiant", "add"]
+						}
+					}
+				},
+				{
+					"name": "Ajouter une Liste d'Étudiants",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"nomEt\": \"Ben Ali\",\n    \"prenomEt\": \"Mohamed\",\n    \"cin\": 87654321,\n    \"ecole\": \"ESPRIT\",\n    \"dateNaissance\": \"2001-09-20\"\n  },\n  {\n    \"nomEt\": \"Gharbi\",\n    \"prenomEt\": \"Sarra\",\n    \"cin\": 98765432,\n    \"ecole\": \"ESPRIM\",\n    \"dateNaissance\": \"2003-01-10\"\n  }\n]"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/etudiant/add-all",
+							"host": ["{{baseUrl}}"],
+							"path": ["etudiant", "add-all"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer tous les Étudiants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/etudiant/all",
+							"host": ["{{baseUrl}}"],
+							"path": ["etudiant", "all"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer un Étudiant par ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/etudiant/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["etudiant", "1"]
+						}
+					}
+				},
+				{
+					"name": "Mettre à jour un Étudiant",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idEtudiant\": 1,\n  \"nomEt\": \"Hmida\",\n  \"prenomEt\": \"Oussema\",\n  \"cin\": 12345678,\n  \"ecole\": \"ESPRIM - 4CC1\",\n  \"dateNaissance\": \"2002-05-15\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/etudiant/update",
+							"host": ["{{baseUrl}}"],
+							"path": ["etudiant", "update"]
+						}
+					}
+				},
+				{
+					"name": "Supprimer un Étudiant",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/etudiant/delete/3",
+							"host": ["{{baseUrl}}"],
+							"path": ["etudiant", "delete", "3"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "6. Reservation",
+			"item": [
+				{
+					"name": "Ajouter une Réservation",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reservation/ajouter/1/12345678",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservation", "ajouter", "1", "12345678"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer toutes les Réservations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reservation/all",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservation", "all"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer une Réservation par ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reservation/101-Bloc A-2026",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservation", "101-Bloc A-2026"]
+						}
+					}
+				},
+				{
+					"name": "Mettre à jour une Réservation",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idReservation\": \"101-Bloc A-2026\",\n  \"anneeUniversitaire\": \"2026-10-31\",\n  \"estValide\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/reservation/update",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservation", "update"]
+						}
+					}
+				},
+				{
+					"name": "Annuler une Réservation",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reservation/annuler/12345678",
+							"host": ["{{baseUrl}}"],
+							"path": ["reservation", "annuler", "12345678"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8082",
+			"type": "string"
+		}
+	]
+}
