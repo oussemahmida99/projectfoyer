@@ -6,6 +6,7 @@ import tn.esprit.gestionfoyer.entity.Chambre;
 import tn.esprit.gestionfoyer.entity.TypeChambre;
 import tn.esprit.gestionfoyer.repository.ChambreRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -48,5 +49,11 @@ public class ChambreServiceImpl implements IChambreService {
     @Override
     public List<Chambre> getChambresParType(TypeChambre type) {
         return chambreRepository.findByTypeC(type);
+    }
+
+    @Override
+    public List<Chambre> getChambresNonReserveParNomUniversiteEtTypeChambre(String nomUniversite, TypeChambre type) {
+        int currentYear = LocalDate.now().getYear();
+        return chambreRepository.findChambresNonReserveesParNomUniversiteEtType(nomUniversite, type, currentYear);
     }
 }

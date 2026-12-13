@@ -1,10 +1,16 @@
+
 package tn.esprit.gestionfoyer.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.gestionfoyer.entity.Etudiant;
+
+import tn.esprit.gestionfoyer.DTO.EtudiantRequestDto;
+import tn.esprit.gestionfoyer.DTO.EtudiantResponseDto;
 import tn.esprit.gestionfoyer.service.IEtudiantService;
 
 import java.util.List;
@@ -17,39 +23,65 @@ public class EtudiantRestController {
 
     private final IEtudiantService etudiantService;
 
+    // Retrieve all students
     @GetMapping("/all")
     @Operation(summary = "Récupérer tous les étudiants")
-    public List<Etudiant> getEtudiants() {
-        return etudiantService.retrieveAllEtudiants();
+    public ResponseEntity<List<EtudiantResponseDto>> getEtudiants() {
+
+        return ResponseEntity.ok(
+                etudiantService.retrieveAllEtudiants());
     }
 
+    // Retrieve student by ID
     @GetMapping("/{id}")
     @Operation(summary = "Récupérer un étudiant par son ID")
-    public Etudiant getEtudiant(@PathVariable("id") Long id) {
-        return etudiantService.retrieveEtudiant(id);
+    public ResponseEntity<EtudiantResponseDto> getEtudiant(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(
+                etudiantService.retrieveEtudiant(id));
     }
 
+    // Add one student
     @PostMapping("/add")
     @Operation(summary = "Ajouter un étudiant")
-    public Etudiant addEtudiant(@RequestBody Etudiant e) {
-        return etudiantService.addEtudiant(e);
+    public ResponseEntity<EtudiantResponseDto> addEtudiant(
+            @RequestBody EtudiantRequestDto e) {
+
+        EtudiantResponseDto saved = etudiantService.addEtudiant(e);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
+    // Add multiple students
     @PostMapping("/add-all")
     @Operation(summary = "Ajouter une liste d'étudiants")
-    public List<Etudiant> addEtudiants(@RequestBody List<Etudiant> etudiants) {
-        return etudiantService.addEtudiants(etudiants);
+    public ResponseEntity<List<EtudiantResponseDto>> addEtudiants(
+            @RequestBody List<EtudiantRequestDto> etudiants) {
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(etudiantService.addEtudiants(etudiants));
     }
 
-    @PutMapping("/update")
+    // Update student
+    @PutMapping("/update/{id}")
     @Operation(summary = "Mettre à jour un étudiant")
-    public Etudiant updateEtudiant(@RequestBody Etudiant e) {
-        return etudiantService.updateEtudiant(e);
+    public ResponseEntity<EtudiantResponseDto> updateEtudiant(
+            @PathVariable Long id,
+            @RequestBody EtudiantRequestDto e) {
+
+        return ResponseEntity.ok(
+                etudiantService.updateEtudiant(id, e));
     }
 
+    // Delete student
     @DeleteMapping("/delete/{id}")
     @Operation(summary = "Supprimer un étudiant par son ID")
-    public void deleteEtudiant(@PathVariable("id") Long id) {
+    public ResponseEntity<Void> deleteEtudiant(
+            @PathVariable Long id) {
+
         etudiantService.removeEtudiant(id);
+
+        return ResponseEntity.noContent().build();
     }
 }

@@ -41,6 +41,12 @@ public class UniversiteRestController {
         return universiteService.updateUniversite(u);
     }
 
+    @DeleteMapping("/delete/{id}")
+    @Operation(summary = "Supprimer une université par son ID")
+    public void deleteUniversite(@PathVariable("id") Long id) {
+        universiteService.removeUniversite(id);
+    }
+
     @PutMapping("/affecter-foyer/{idFoyer}/{nomUniversite}")
     @Operation(summary = "Affecter un foyer à une université")
     public Universite affecterFoyerAUniversite(@PathVariable("idFoyer") Long idFoyer,

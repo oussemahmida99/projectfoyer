@@ -59,4 +59,12 @@ public class ChambreRestController {
     public List<Chambre> getChambresParType(@PathVariable("type") TypeChambre type) {
         return chambreService.getChambresParType(type);
     }
+
+    @GetMapping("/non-reservees/{nomUniversite}/{type}")
+    @Operation(summary = "Récupérer les chambres non réservées durant l'année universitaire actuelle par université et type")
+    public List<Chambre> getChambresNonReserveParNomUniversiteEtTypeChambre(
+            @PathVariable("nomUniversite") String nomUniversite,
+            @PathVariable("type") TypeChambre type) {
+        return chambreService.getChambresNonReserveParNomUniversiteEtTypeChambre(nomUniversite, type);
+    }
 }

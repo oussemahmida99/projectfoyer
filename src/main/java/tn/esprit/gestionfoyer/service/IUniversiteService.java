@@ -8,6 +8,7 @@ public interface IUniversiteService {
     Universite addUniversite(Universite u);
     Universite updateUniversite(Universite u);
     Universite retrieveUniversite(Long idUniversite);
+    void removeUniversite(Long idUniversite);
     Universite affecterFoyerAUniversite(Long idFoyer, String nomUniversite);
     Universite desaffecterFoyerAUniversite(Long idUniversite);
 }

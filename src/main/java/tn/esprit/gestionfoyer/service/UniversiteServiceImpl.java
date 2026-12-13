@@ -1,5 +1,6 @@
 package tn.esprit.gestionfoyer.service;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -9,6 +10,7 @@ import tn.esprit.gestionfoyer.repository.FoyerRepository;
 import tn.esprit.gestionfoyer.repository.UniversiteRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -39,10 +41,17 @@ public class UniversiteServiceImpl implements IUniversiteService {
     }
 
     @Override
+    public void removeUniversite(Long idUniversite) {
+        universiteRepository.deleteById(idUniversite);
+    }
+
+    @Override
     @Transactional
     public Universite affecterFoyerAUniversite(Long idFoyer, String nomUniversite) {
         Foyer foyer = foyerRepository.findById(idFoyer).orElse(null);
-        Universite universite = universiteRepository.findFirstByNomUniversite(nomUniversite).orElse(null);
+        Universite universite = universiteRepository.findByNomUniversite(nomUniversite)
+                .or(() -> universiteRepository.findFirstByNomUniversite(nomUniversite))
+                .orElse(null);
         if (universite != null && foyer != null) {
             universite.setFoyer(foyer);
             return universiteRepository.save(universite);
