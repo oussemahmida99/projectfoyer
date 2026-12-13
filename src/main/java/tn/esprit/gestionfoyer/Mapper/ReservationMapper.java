@@ -29,8 +29,7 @@ public interface ReservationMapper {
             return Collections.emptyList();
         }
         return etudiants.stream()
-                .map(e -> (e.getNomEt() != null ? e.getNomEt() : "") + " " + (e.getPrenomEt() != null ? e.getPrenomEt() : ""))
-                .map(String::trim)
+                .map(e -> ((e.getNomEt() != null ? e.getNomEt() : "") + " " + (e.getPrenomEt() != null ? e.getPrenomEt() : "")).trim())
                 .toList();
     }
 }

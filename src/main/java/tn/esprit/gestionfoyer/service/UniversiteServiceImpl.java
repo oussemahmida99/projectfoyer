@@ -1,6 +1,5 @@
 package tn.esprit.gestionfoyer.service;
 
-import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -10,7 +9,6 @@ import tn.esprit.gestionfoyer.repository.FoyerRepository;
 import tn.esprit.gestionfoyer.repository.UniversiteRepository;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
